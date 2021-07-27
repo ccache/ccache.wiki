@@ -6,7 +6,7 @@
 
 ## Introduction
 
-Ccache 4.4 and newer has support for using an HTTP server as a secondary storage to share results with others. This page contains a couple of options  how to set up an HTTP server for use with ccache.
+Ccache 4.4 and newer has support for using an HTTP server as a secondary storage to share results with others. This page contains hints on how to set up an HTTP server for use with ccache.
 
 See the [secondary storage backends](https://ccache.dev/manual/latest.html#_secondary_storage_backends) section in the ccache manual for details on how to configure ccache.
 
