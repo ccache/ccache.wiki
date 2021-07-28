@@ -1,0 +1,54 @@
+## Table of contents
+
+[Introduction](#introduction)\
+[Redis](#redis)\
+[Ardb](#ardb)\
+[SSDB](#ssdb)\
+[KeyDB](#keydb)\
+[Tendis](#tendis)
+
+## Introduction
+
+Ccache 4.4 and newer has support for using the Redis protocol to communicate with a server for the purpose of sharing cache results with others. This page contains hints on how to set up such a server for use with ccache.
+
+See the [secondary storage backends](https://ccache.dev/manual/latest.html#_secondary_storage_backends) section in the ccache manual for details on how to configure ccache.
+
+See also [HTTP storage](https://github.com/ccache/ccache/wiki/HTTP-storage).
+
+## Redis
+
+[Redis](https://redis.io) is an open source data store server that can be used as an [LRU cache](https://redis.io/topics/lru-cache) for secondary ccache storage. It can be configured to keep the cache in memory or on disk.
+
+1. Add something like this to the Redis configuration:
+
+   ```cfg
+   # Allow up to 10 GB of cache:
+   maxmemory 10G
+   # Configure LRU (least recently used) eviction:
+   maxmemory-policy allkeys-lru
+   ```
+
+2. Add `secondary_storage = redis://YOUR_SERVER` to your ccache configuration (or set `CCACHE_SECONDARY_STORAGE=redis://YOUR_SERVER` if you're using environment variables).
+
+**NOTE**: Since Redis is an in-memory database it may not be a good idea to use it for large caches unless you set up a cluster.
+
+**TODO**: Maybe write some recommendation about [persistence](https://redis.io/topics/persistence)?
+
+## Ardb
+
+**TODO**: https://github.com/yinqiwen/ardb
+
+## SSDB
+
+**TODO**: https://ssdb.io
+https://github.com/ideawu/ssdb
+
+## KeyDB
+
+**TODO**: https://keydb.dev
+
+## Tendis
+
+**TODO**: https://github.com/Tencent/Tendis
+
+
