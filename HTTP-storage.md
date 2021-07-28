@@ -1,16 +1,14 @@
-## Table of contents
-
-[Introduction](#introduction)\
-[NGINX](#nginx)\
-[bazel-remote](#bazel-remote)
-
-## Introduction
-
 Ccache 4.4 and newer has support for using HTTP to communicate with a server for the purpose of sharing cache results with others. This page contains hints on how to set up such a server for use with ccache.
 
 See the [secondary storage backends](https://ccache.dev/manual/latest.html#_secondary_storage_backends) section in the ccache manual for details on how to configure ccache.
 
 See also [Redis storage](https://github.com/ccache/ccache/wiki/Redis-storage).
+
+## Table of contents
+
+[NGINX](#nginx)\
+[Apache](#apache)\
+[bazel-remote](#bazel-remote)
 
 ## NGINX
 
@@ -36,6 +34,10 @@ See also [Redis storage](https://github.com/ccache/ccache/wiki/Redis-storage).
 **NOTE**: Depending on how NGINX is built on your system, you may need to install the [ngx_http_dav_module](http://nginx.org/en/docs/http/ngx_http_dav_module.html) module as well.
 
 A downside with this setup is that it has no automatic cleanup of obsolete cache entries.
+
+## Apache
+
+**TODO**: https://httpd.apache.org
 
 ## bazel-remote
 
