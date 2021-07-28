@@ -1,19 +1,16 @@
-## Table of contents
-
-[Introduction](#introduction)\
-[Redis](#redis)\
-[Ardb](#ardb)\
-[SSDB](#ssdb)\
-[KeyDB](#keydb)\
-[Tendis](#tendis)
-
-## Introduction
-
 Ccache 4.4 and newer has support for using the Redis protocol to communicate with a server for the purpose of sharing cache results with others. This page contains hints on how to set up such a server for use with ccache.
 
 See the [secondary storage backends](https://ccache.dev/manual/latest.html#_secondary_storage_backends) section in the ccache manual for details on how to configure ccache.
 
 See also [HTTP storage](https://github.com/ccache/ccache/wiki/HTTP-storage).
+
+## Table of contents
+
+[Redis](#redis)\
+[Ardb](#ardb)\
+[SSDB](#ssdb)\
+[KeyDB](#keydb)\
+[Tendis](#tendis)
 
 ## Redis
 
