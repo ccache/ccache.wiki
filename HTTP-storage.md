@@ -24,7 +24,7 @@ See the [secondary storage backends](https://ccache.dev/manual/latest.html#_seco
      dav_methods PUT DELETE;
      # Allow creating subdirectories:
      create_full_put_path on;
-     # Allow up to 100 MB cache entries:
+     # Allow up to 100 MiB of cache:
      client_max_body_size 100M;
    }
    ```
