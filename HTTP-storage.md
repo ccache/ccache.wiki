@@ -29,7 +29,7 @@ See the [secondary storage backends](https://ccache.dev/manual/latest.html#_seco
    }
    ```
 
-2. Add `secondary_storage = http://YOUR_SERVER/cache/` to the ccache configuration.
+2. Add `secondary_storage = http://YOUR_SERVER/cache/` to your ccache configuration (or set `CCACHE_SECONDARY_STORAGE=http://YOUR_SERVER/cache/` if you're using environment variables).
 
 **NOTE**: Depending on how NGINX is built on your system, you may need to install the [ngx_http_dav_module](http://nginx.org/en/docs/http/ngx_http_dav_module.html) module as well.
 
@@ -40,7 +40,7 @@ A downside with this setup is that it has no automatic cleanup of obsolete cache
 [bazel-remote](https://github.com/buchgr/bazel-remote/) is an open source server that is intended to be used as a remote build cache for Bazel, but it can be configured to work as a secondary ccache storage as well:
 
 1. Start `bazel-remote` with something like `--dir /path/to/cache/directory --max_size 10 --disable_http_ac_validation`. `--disable_http_ac_validation` is important since that tells bazel-remote to accept any entry values in the `/ac/` (action cache) part.
-2. Add `secondary_storage = http://YOUR_SERVER:8080|layout=bazel` to the ccache configuration.
+2. Add `secondary_storage = http://YOUR_SERVER:8080|layout=bazel` to your ccache configuration (or set `CCACHE_SECONDARY_STORAGE='http://YOUR_SERVER:8080|layout=bazel'` if you're using environment variables).
 
 This setup gives you automatic LRU cleanup of entries.
 
