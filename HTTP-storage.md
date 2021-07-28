@@ -10,6 +10,8 @@ Ccache 4.4 and newer has support for using HTTP to communicate with a server for
 
 See the [secondary storage backends](https://ccache.dev/manual/latest.html#_secondary_storage_backends) section in the ccache manual for details on how to configure ccache.
 
+See also [Redis storage](https://github.com/ccache/ccache/wiki/Redis-storage).
+
 ## NGINX
 
 [NGINX](https://www.nginx.com) is an open source web server that can be used as a simple secondary ccache storage:
