@@ -43,6 +43,7 @@ See also [HTTP storage](https://github.com/ccache/ccache/wiki/HTTP-storage).
     - 5.6.7.8:6379:1 server2
   ```
 * With this nutcracker.yml, connections to localhost (127.0.0.1) will be forwarded to server1 (1.2.3.4) and server2 (5.6.7.8).
+* The weight can be either 1 for all servers (even distribution), or the allocated memory for each in case of different sizes.
 
 **TODO**: Maybe write some recommendation about [persistence](https://redis.io/topics/persistence)?
 
