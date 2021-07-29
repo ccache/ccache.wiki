@@ -10,7 +10,9 @@ See also [HTTP storage](https://github.com/ccache/ccache/wiki/HTTP-storage).
 [Ardb](#ardb)\
 [SSDB](#ssdb)\
 [KeyDB](#keydb)\
-[Tendis](#tendis)
+[Tendis](#tendis)\
+[Kvrocks](#kvrocks)
+
 
 ## Redis
 
@@ -46,22 +48,44 @@ Some available Open Source servers are:
 
 ## Ardb
 
-**TODO**: https://github.com/yinqiwen/ardb
+Storage: RocksDB
+
+**TODO**
+
+GitHub: https://github.com/yinqiwen/ardb
 
 ## SSDB
 
-**TODO**: https://ssdb.io
-https://github.com/ideawu/ssdb
+Storage: LevelDB
+
+**TODO**
+
+Homepage: https://ssdb.io
+
+GitHub: https://github.com/ideawu/ssdb
 
 ## KeyDB
 
-**TODO**: https://keydb.dev
-https://github.com/EQ-Alpha/KeyDB
+Storage: RocksDB
+
+**TODO**
+
+Homepage: https://keydb.dev
+
+GitHub: https://github.com/EQ-Alpha/KeyDB
 
 ## Tendis
 
-**TODO**: https://github.com/Tencent/Tendis
+Storage: RocksDB
+
+**TODO**
+
+GitHub: https://github.com/Tencent/Tendis
 
 ## KvRocks
 
-**TODO**: https://github.com/KvrocksLabs/kvrocks
+Storage: RocksDB
+
+**TODO**
+
+GitHub: https://github.com/KvrocksLabs/kvrocks
