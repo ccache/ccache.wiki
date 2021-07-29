@@ -14,7 +14,7 @@ See also [HTTP storage](https://github.com/ccache/ccache/wiki/HTTP-storage).
 
 ## Redis
 
-[Redis](https://redis.io) is an open source data store server that can be used as an [LRU cache](https://redis.io/topics/lru-cache) for secondary ccache storage. It can be configured to keep the cache in memory or on disk.
+[Redis](https://redis.io) is an open source data store server that can be used as an [LRU cache](https://redis.io/topics/lru-cache) for secondary ccache storage.
 
 1. Add something like this to the Redis configuration:
 
@@ -33,6 +33,16 @@ See also [HTTP storage](https://github.com/ccache/ccache/wiki/HTTP-storage).
 * It allows for using simpler cluster strategies such as **partioning**, rather than **replicating**. See https://redis.io/topics/partitioning for details.
 
 **TODO**: Maybe write some recommendation about [persistence](https://redis.io/topics/persistence)?
+
+While Redis offers these persistence options for disaster recovery (backup), it is still an in-memory database server.
+
+There are _other_ servers compatible with the Redis protocol, that allows keeping the persisted data on disk as well.
+
+One of these is Redis Enterprise from Redis Labs, but it (Redis on Flash) is **not** available in Open Source Redis.
+
+https://docs.redislabs.com/latest/rs/concepts/memory-architecture/redis-flash/
+
+Some available Open Source servers are:
 
 ## Ardb
 
