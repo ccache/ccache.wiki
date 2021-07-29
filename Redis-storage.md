@@ -48,7 +48,7 @@ Some available Open Source servers are:
 
 ## Ardb
 
-Storage: RocksDB
+Storage: RocksDB (others available)
 
 **TODO**
 
@@ -56,7 +56,7 @@ GitHub: https://github.com/yinqiwen/ardb
 
 ## SSDB
 
-Storage: LevelDB
+Storage: LevelDB (RocksDB ancestor)
 
 **TODO**
 
@@ -66,7 +66,7 @@ GitHub: https://github.com/ideawu/ssdb
 
 ## KeyDB
 
-Storage: RocksDB
+Storage: RocksDB (Enterprise only!!!)
 
 **TODO**
 
