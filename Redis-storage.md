@@ -29,6 +29,9 @@ See also [HTTP storage](https://github.com/ccache/ccache/wiki/HTTP-storage).
 
 **NOTE**: Since Redis is an in-memory database it may not be a good idea to use it for large caches unless you set up a cluster.
 
+* There is no support in ccache for Redis Cluster, so you would have to use a proxy like "nutcracker": <https://github.com/twitter/twemproxy>
+* It allows for using simpler cluster strategies such as **partioning**, rather than **replicating**. See https://redis.io/topics/partitioning for details.
+
 **TODO**: Maybe write some recommendation about [persistence](https://redis.io/topics/persistence)?
 
 ## Ardb
