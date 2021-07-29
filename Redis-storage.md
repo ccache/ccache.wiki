@@ -46,6 +46,11 @@ See also [HTTP storage](https://github.com/ccache/ccache/wiki/HTTP-storage).
 
 **TODO**: Maybe write some recommendation about [persistence](https://redis.io/topics/persistence)?
 
+  * No persistence
+  * RDB (Redis Database): Snapshotting
+  * AOF (Append Only File): Journalling
+  * RDB + AOF
+
 While Redis offers these persistence options for disaster recovery (backup), it is still an in-memory database server.
 
 There are _other_ servers compatible with the Redis protocol, that allows keeping the persisted data on disk as well.
