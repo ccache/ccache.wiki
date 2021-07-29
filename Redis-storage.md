@@ -33,7 +33,7 @@ See also [HTTP storage](https://github.com/ccache/ccache/wiki/HTTP-storage).
 
 * There is no support in ccache for Redis Cluster, so you would have to use a proxy like "nutcracker": <https://github.com/twitter/twemproxy>
 * It allows for using simpler cluster strategies such as **partioning**, rather than **replicating**. See https://redis.io/topics/partitioning for details.
-  ```
+  ```yaml
   pool:
     listen: 127.0.0.1:6379
     preconnect: true
@@ -42,7 +42,7 @@ See also [HTTP storage](https://github.com/ccache/ccache/wiki/HTTP-storage).
     - 1.2.3.4:6379:1 server1
     - 5.6.7.8:6379:1 server2
   ```
-* With this nutcracker.conf, connections to localhost (127.0.0.1) will be forwarded to server1 (1.2.3.4) and server2 (5.6.7.8).
+* With this nutcracker.yml, connections to localhost (127.0.0.1) will be forwarded to server1 (1.2.3.4) and server2 (5.6.7.8).
 
 **TODO**: Maybe write some recommendation about [persistence](https://redis.io/topics/persistence)?
 
