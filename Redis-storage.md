@@ -11,7 +11,8 @@ See also [HTTP storage](https://github.com/ccache/ccache/wiki/HTTP-storage).
 [SSDB](#ssdb)\
 [Ardb](#ardb)\
 [Tendis](#tendis)\
-[Kvrocks](#kvrocks)
+[Kvrocks](#kvrocks)\
+[DynomiteDB](#dynomitedb)
 
 ## Redis
 
@@ -108,3 +109,13 @@ Storage: RocksDB
 **TODO**
 
 GitHub: https://github.com/KvrocksLabs/kvrocks
+
+### DynomiteDB
+
+Storage: Redis (any of the above)
+
+**TODO**
+
+Homepage: http://www.dynomitedb.com/
+
+GitHub: https://github.com/Netflix/dynomite
