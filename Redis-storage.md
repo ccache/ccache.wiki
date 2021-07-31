@@ -9,8 +9,8 @@ See also [HTTP storage](https://github.com/ccache/ccache/wiki/HTTP-storage).
 [**Redis**](#redis)\
 [**RocksDB**](#rocksdb)\
 [SSDB](#ssdb)\
-[Ardb](#ardb)\
 [Tendis](#tendis)\
+[Ardb](#ardb)\
 [Kvrocks](#kvrocks)\
 [RocksDB-Server](#rocksdb-server)\
 [DynomiteDB](#dynomitedb)
@@ -87,14 +87,6 @@ Homepage: https://ssdb.io
 
 GitHub: https://github.com/ideawu/ssdb
 
-### Ardb
-
-Storage: RocksDB (others available)
-
-**TODO**
-
-GitHub: https://github.com/yinqiwen/ardb
-
 ### Tendis
 
 Storage: RocksDB
@@ -102,6 +94,14 @@ Storage: RocksDB
 **TODO**
 
 GitHub: https://github.com/Tencent/Tendis
+
+### Ardb
+
+Storage: RocksDB (others available)
+
+**TODO**
+
+GitHub: https://github.com/yinqiwen/ardb
 
 ### KvRocks
 
