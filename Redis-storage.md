@@ -7,13 +7,14 @@ See also [HTTP storage](https://github.com/ccache/ccache/wiki/HTTP-storage).
 ## Table of contents
 
 [**Redis**](#redis)\
+[Twemproxy](#twemproxy)\
 [**RocksDB**](#rocksdb)\
 [SSDB](#ssdb)\
 [Tendis](#tendis)\
 [Ardb](#ardb)\
 [Kvrocks](#kvrocks)\
 [RocksDB-Server](#rocksdb-server)\
-[DynomiteDB](#dynomitedb)
+[**DynomiteDB**](#dynomitedb)
 
 ## Redis
 
@@ -30,11 +31,15 @@ See also [HTTP storage](https://github.com/ccache/ccache/wiki/HTTP-storage).
 
 2. Add `secondary_storage = redis://YOUR_SERVER` to your ccache configuration (or set `CCACHE_SECONDARY_STORAGE=redis://YOUR_SERVER` if you're using environment variables).
 
-**NOTE**: Since Redis is an in-memory database it may not be a good idea to use it for large caches unless you set up a cluster.
+**NOTE**: Since Redis is an in-memory database it may not be a good idea to use it for large caches unless you set up a cluster (see below).
 
-* There is no support in ccache for Redis Cluster, so you would have to use a proxy like "nutcracker": <https://github.com/twitter/twemproxy>
-* It allows for using simpler cluster strategies such as **partioning**, rather than **replicating**. See https://redis.io/topics/partitioning for details.
-  ```yaml
+### Twemproxy
+
+There is no support in ccache for Redis Cluster, so you would have to use a proxy like "nutcracker": <https://github.com/twitter/twemproxy>
+
+It allows for using simpler cluster strategies such as **partioning**, rather than **replicating**. See https://redis.io/topics/partitioning for details.
+
+```yaml
   pool:
     listen: 127.0.0.1:6379
     preconnect: true
@@ -42,9 +47,11 @@ See also [HTTP storage](https://github.com/ccache/ccache/wiki/HTTP-storage).
     servers:
     - 1.2.3.4:6379:1 server1
     - 5.6.7.8:6379:1 server2
-  ```
-* With this nutcracker.yml, connections to localhost (127.0.0.1) will be forwarded to server1 (1.2.3.4) and server2 (5.6.7.8).
-* The weight can be either 1 for all servers (even distribution), or the allocated memory for each in case of different sizes.
+```
+
+With this nutcracker.yml, connections to localhost (127.0.0.1) will be forwarded to server1 (1.2.3.4) and server2 (5.6.7.8).
+
+The weight can be either 1 for all servers (even distribution), or the allocated memory for each in case of different sizes.
 
 **TODO**: Maybe write some recommendation about [persistence](https://redis.io/topics/persistence)?
 
