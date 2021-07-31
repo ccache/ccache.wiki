@@ -12,6 +12,7 @@ See also [HTTP storage](https://github.com/ccache/ccache/wiki/HTTP-storage).
 [Ardb](#ardb)\
 [Tendis](#tendis)\
 [Kvrocks](#kvrocks)\
+[RocksDB-Server](#rocksdb-server)\
 [DynomiteDB](#dynomitedb)
 
 ## Redis
@@ -109,6 +110,14 @@ Storage: RocksDB
 **TODO**
 
 GitHub: https://github.com/KvrocksLabs/kvrocks
+
+### RocksDB-Server
+
+Storage: RocksDB
+
+**TODO**
+
+GitHub: https://github.com/tidwall/rocksdb-server
 
 ### DynomiteDB
 
