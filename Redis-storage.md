@@ -119,6 +119,10 @@ Storage: RocksDB
 
 GitHub: https://github.com/tidwall/rocksdb-server
 
+---
+
+High availability and cross-datacenter replication:
+
 ### DynomiteDB
 
 Storage: Redis (any of the above)
