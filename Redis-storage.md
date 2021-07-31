@@ -6,13 +6,12 @@ See also [HTTP storage](https://github.com/ccache/ccache/wiki/HTTP-storage).
 
 ## Table of contents
 
-[Redis](#redis)\
-[Ardb](#ardb)\
+[**Redis**](#redis)\
+[**RocksDB**](#rocksdb)\
 [SSDB](#ssdb)\
-[KeyDB](#keydb)\
+[Ardb](#ardb)\
 [Tendis](#tendis)\
 [Kvrocks](#kvrocks)
-
 
 ## Redis
 
@@ -56,21 +55,27 @@ While Redis offers these persistence options for disaster recovery (backup), it 
 
 There are _other_ servers compatible with the Redis protocol, that allows keeping the persisted data on disk as well.
 
-One of these is Redis Enterprise from Redis Labs, but it (Redis on Flash) is **not** available in Open Source Redis.
+One of these is [Redis Enterprise](https://redislabs.com/redis-enterprise-software/) from Redis Labs, but it (Redis on Flash) is **not** available in Open Source Redis.
 
 https://docs.redislabs.com/latest/rs/concepts/memory-architecture/redis-flash/
 
+Another server is [KeyDB](https://keydb.dev), which has a similar separation of KeyDB Enterprise (Flash) and KeyDB Open Source.
+
+https://docs.keydb.dev/docs/enterprise-flash
+
+## RocksDB
+
+[RocksDB](https://rocksdb.org/) is an embeddable persistent key-value store for fast storage, such as Flash (or NVMe SSD).
+
+https://engineering.fb.com/2013/11/21/core-data/under-the-hood-building-and-open-sourcing-rocksdb/
+
+It can be used as the local disk storage for cache, for a Redis-compatible database server (like above).
+
+This allows keeping a cache on disk (SSD) that is larger than the amount of available memory (RAM).
+
 Some available Open Source servers are:
 
-## Ardb
-
-Storage: RocksDB (others available)
-
-**TODO**
-
-GitHub: https://github.com/yinqiwen/ardb
-
-## SSDB
+### SSDB
 
 Storage: LevelDB (RocksDB ancestor)
 
@@ -80,17 +85,15 @@ Homepage: https://ssdb.io
 
 GitHub: https://github.com/ideawu/ssdb
 
-## KeyDB
+### Ardb
 
-Storage: RocksDB (Enterprise only!!!)
+Storage: RocksDB (others available)
 
 **TODO**
 
-Homepage: https://keydb.dev
+GitHub: https://github.com/yinqiwen/ardb
 
-GitHub: https://github.com/EQ-Alpha/KeyDB
-
-## Tendis
+### Tendis
 
 Storage: RocksDB
 
@@ -98,7 +101,7 @@ Storage: RocksDB
 
 GitHub: https://github.com/Tencent/Tendis
 
-## KvRocks
+### KvRocks
 
 Storage: RocksDB
 
