@@ -8,6 +8,8 @@ See also [Redis storage](https://github.com/ccache/ccache/wiki/Redis-storage).
 
 [NGINX](#nginx)\
 [Apache](#apache)\
+[lighttpd](#lighttpd)\
+[OpenLiteSpeed](#openlitespeed)\
 [bazel-remote](#bazel-remote)
 
 ## NGINX
@@ -38,6 +40,20 @@ A downside with this setup is that it has no automatic cleanup of obsolete cache
 ## Apache
 
 **TODO**: https://httpd.apache.org
+
+**NOTE**: Need mod_dav
+
+## lighttpd
+
+**TODO**: https://www.lighttpd.net
+
+**NOTE**: Need lighttpd-mod-webdav
+
+## OpenLiteSpeed
+
+**TODO**: https://openlitespeed.org
+
+**NOTE**: No native WebDav module ?
 
 ## bazel-remote
 
