@@ -77,7 +77,7 @@ Some available Open Source servers are:
 
 ### SSDB
 
-Storage: LevelDB (RocksDB ancestor)
+Storage: LevelDB (RocksDB available)
 
 **TODO**
 
