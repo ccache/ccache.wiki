@@ -53,7 +53,7 @@ A downside with this setup is that it has no automatic cleanup of obsolete cache
 
 **TODO**: https://openlitespeed.org
 
-**NOTE**: No native WebDav module ?
+**NOTE**: No native WebDav module?
 
 ## bazel-remote
 
