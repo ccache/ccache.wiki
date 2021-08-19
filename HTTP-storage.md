@@ -4,14 +4,6 @@ See the [secondary storage backends](https://ccache.dev/manual/latest.html#_seco
 
 See also [Redis storage](https://github.com/ccache/ccache/wiki/Redis-storage).
 
-## Table of contents
-
-[NGINX](#nginx)\
-[bazel-remote](#bazel-remote)\
-[Apache](#apache)\
-[lighttpd](#lighttpd)\
-[OpenLiteSpeed](#openlitespeed)
-
 ## NGINX
 
 [NGINX](https://www.nginx.com) is an open source web server that can be used as a simple secondary ccache storage:
