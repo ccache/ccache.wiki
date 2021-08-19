@@ -1,4 +1,4 @@
-Ccache 4.4+ (not yet released) has support for using HTTP to communicate with a server for the purpose of sharing cache results with others. This page contains hints on how to set up such a server for use with ccache.
+Ccache 4.4+ has support for using HTTP to communicate with a server for the purpose of sharing cache results with others. This page contains hints on how to set up such a server for use with ccache.
 
 See the [secondary storage backends](https://ccache.dev/manual/latest.html#_secondary_storage_backends) section in the ccache manual for details on how to configure ccache.
 
