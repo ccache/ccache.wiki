@@ -4,17 +4,6 @@ See the _[Secondary storage backends](https://ccache.dev/manual/latest.html#_sec
 
 See also [HTTP storage](https://github.com/ccache/ccache/wiki/HTTP-storage).
 
-## Table of contents
-
-[Redis](#redis)\
-[Twemproxy](#twemproxy)\
-[SSDB](#ssdb)\
-[Tendis](#tendis)\
-[Ardb](#ardb)\
-[Kvrocks](#kvrocks)\
-[RocksDB-Server](#rocksdb-server)\
-[DynomiteDB](#dynomitedb)
-
 ## Redis
 
 [Redis](https://redis.io) is an open source data store server that can be used as an [LRU cache](https://redis.io/topics/lru-cache) for secondary ccache storage.
