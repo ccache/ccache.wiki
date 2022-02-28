@@ -57,3 +57,9 @@ This setup gives you automatic LRU cleanup of entries.
 **TODO**: https://openlitespeed.org
 
 **NOTE**: No native WebDav module?
+
+## Google Cloud Storage (GCS)
+
+To use [Google Cloud Storage](https://cloud.google.com/storage), set the `bearer-token` attribute for the backend.
+
+TODO: Add example.
