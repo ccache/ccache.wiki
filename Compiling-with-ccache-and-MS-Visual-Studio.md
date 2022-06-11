@@ -2,7 +2,7 @@ Since v4.6, ccache supports caching compilation output of MSVC.
 
 * Install ccache (https://community.chocolatey.org/packages/ccache is one way)
 * Do not use /Zi debugging (/Z7 is okay).
-  - If you use a project file, do not use <DebugInformationFormat>ProgramDatabase (OldStyle is okay);
+  - If you use a project file, do not use DebugInformationFormat=ProgramDatabase (OldStyle is okay);
 * Do not use /Yc to write pre-compiled headers (PCH);
 * Compile a single file at a time, by using msbuild /p:UseMultiToolTask=true;
   - If you use a project file, include %(Filename) within `<ObjectFileName>`
