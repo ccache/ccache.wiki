@@ -43,6 +43,7 @@ With this `nutcracker.yml`, connections to localhost (127.0.0.1) will be forward
 ## Alternative Servers
 
 Some of these also offer [memory-mapped](https://en.wikipedia.org/wiki/Memory-mapped_file) databases.
+Most are using [LevelDB](https://github.com/google/leveldb) or [RocksDB](https://github.com/facebook/rocksdb), for the disk storage.
 
 ### Redis Enterprise
 
