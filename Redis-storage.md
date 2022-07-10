@@ -51,32 +51,38 @@ It will handle the connection to the cluster, and provides a regular address (he
 
 `redis-cluster-proxy --port 7777 127.0.0.1:7000`
 
-## KeyDB
+## Alternative Servers
+
+Some of these also offer [memory-mapped](https://en.wikipedia.org/wiki/Memory-mapped_file) databases.
+
+### KeyDB
 
 **TODO**: https://keydb.dev
 
-## SSDB
+### SSDB
 
 **TODO**: https://ssdb.io
 
-## Tendis
+### Tendis
 
 **TODO**: https://github.com/Tencent/Tendis
 
-## Ardb
+### Ardb
 
 **TODO**: https://github.com/yinqiwen/ardb
 
-## KvRocks
+### KvRocks
 
 **TODO**: https://github.com/KvrocksLabs/kvrocks
 
-## RocksDB-Server
+### RocksDB-Server
 
 **TODO**: https://github.com/tidwall/rocksdb-server
 
+## High Availability
+
 High availability and cross-datacenter replication:
 
-## DynomiteDB
+### DynomiteDB
 
 **TODO**: https://github.com/Netflix/dynomite
