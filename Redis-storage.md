@@ -39,21 +39,14 @@ pool:
 
 With this `nutcracker.yml`, connections to localhost (127.0.0.1) will be forwarded to server1 (1.2.3.4) and server2 (5.6.7.8). The weights (3 and 4 in the example) can be either 1 for all servers (even distribution) or the allocated memory for each in case of different sizes.
 
-## Redis Cluster Proxy
-
-[Redis Cluster](https://redis.io/docs/manual/scaling/) is a deployment topology, that needs client support.
-It has both master nodes and replica nodes in the cluster, always communicating with each-other...
-
-This client support is **not** available in ccache directly.
-
-You can use [redis-cluster-proxy](https://github.com/RedisLabs/redis-cluster-proxy) to communicate with such a cluster.
-It will handle the connection to the cluster, and provides a regular address (here `127.0.0.1:7777`)
-
-`redis-cluster-proxy --port 7777 127.0.0.1:7000`
 
 ## Alternative Servers
 
 Some of these also offer [memory-mapped](https://en.wikipedia.org/wiki/Memory-mapped_file) databases.
+
+### Redis Enterprise
+
+Commercial (not Open Source)
 
 ### KeyDB
 
@@ -83,6 +76,26 @@ Some of these also offer [memory-mapped](https://en.wikipedia.org/wiki/Memory-ma
 
 High availability and cross-datacenter replication:
 
+### Redis Cluster
+
+**TODO**: https://redis.io/docs/manual/scaling/
+
+### Redis Sentinel
+
+**TODO**: https://redis.io/docs/manual/sentinel/
+
 ### DynomiteDB
 
 **TODO**: https://github.com/Netflix/dynomite
+
+## Redis Cluster Proxy
+
+[Redis Cluster](https://redis.io/docs/manual/scaling/) is a deployment topology, that needs client support.
+It has both master nodes and replica nodes in the cluster, always communicating with each-other...
+
+This client support is **not** available in ccache directly.
+
+You can use [redis-cluster-proxy](https://github.com/RedisLabs/redis-cluster-proxy) to communicate with such a cluster.
+It will handle the connection to the cluster, and provides a regular address (here `127.0.0.1:7777`)
+
+`redis-cluster-proxy --port 7777 127.0.0.1:7000`
