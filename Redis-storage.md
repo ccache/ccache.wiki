@@ -45,12 +45,19 @@ With this `nutcracker.yml`, connections to localhost (127.0.0.1) will be forward
 
 ## Alternative Servers
 
-Some of these also offer [memory-mapped](https://en.wikipedia.org/wiki/Memory-mapped_file) databases.
 Most are using [LevelDB](https://github.com/google/leveldb) or [RocksDB](https://github.com/facebook/rocksdb), for the disk storage.
+Some of these also offer [memory-mapped](https://en.wikipedia.org/wiki/Memory-mapped_file) databases.
 
 ### Redis Enterprise
 
 Commercial (not Open Source)
+
+### Redis with NDS
+
+See https://github.com/mpalmer/redis/tree/nds-2.6 and [LMDB](https://github.com/LMDB/lmdb) (liblmdb)
+
+* _["Redis Rethought: Exciting Extremes with Larger-Than-Memory Datasets"](https://www.anchor.com.au/blog/2013/04/redis-rethought-exciting-extremes-with-larger-than-memory-datasets/)_
+* _["Second strike with Lightning!" (Replacing Kyoto Cabinet with LMDB)](https://www.anchor.com.au/blog/2013/05/second-strike-with-lightning/)_
 
 ### KeyDB
 
@@ -59,10 +66,6 @@ Commercial (not Open Source)
 ### SSDB
 
 **TODO**: https://ssdb.io
-
-### Tendis
-
-**TODO**: https://github.com/Tencent/Tendis
 
 ### Ardb
 
@@ -75,6 +78,10 @@ Commercial (not Open Source)
 ### RocksDB-Server
 
 **TODO**: https://github.com/tidwall/rocksdb-server
+
+### Tendis
+
+**TODO**: https://github.com/Tencent/Tendis
 
 ## High Availability
 
