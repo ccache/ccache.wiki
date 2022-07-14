@@ -9,7 +9,7 @@ and [Redis storage](https://github.com/ccache/ccache/wiki/Redis-storage).
 
 See http://nfs.sourceforge.net/nfs-howto/ on how to set up a new server.
 
-1. Make sure that the NFS server is mounted on the all NFS clients:
+1. Make sure that the NFS server is mounted on all the NFS clients:
 
    ```cfg
    mount YOUR_SERVER:/cache /mnt/cache
