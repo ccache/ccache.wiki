@@ -50,7 +50,7 @@ Some of these also offer [memory-mapped](https://en.wikipedia.org/wiki/Memory-ma
 
 ### Redis Enterprise
 
-Commercial (not Open Source)
+Commercial (not Open Source) has something called [Redis on Flash](https://docs.redis.com/latest/rs/concepts/memory-performance/redis-flash/)
 
 ### Redis with NDS
 
