@@ -109,4 +109,4 @@ This client support is **not** available in ccache directly.
 You can use [redis-cluster-proxy](https://github.com/RedisLabs/redis-cluster-proxy) to communicate with such a cluster.
 It will handle the connection to the cluster, and provides a regular address (here `127.0.0.1:7777`)
 
-`redis-cluster-proxy --port 7777 127.0.0.1:7000`
+`redis-cluster-proxy --bind 127.0.0.1 --port 7777 127.0.0.1:7000`
