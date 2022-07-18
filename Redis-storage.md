@@ -22,7 +22,7 @@ See also [HTTP storage](https://github.com/ccache/ccache/wiki/HTTP-storage).
 **NOTE**: Since Redis is an in-memory database it may not be a good idea to use a single server for a large caches but instead set up a server cluster. That can be done with the `shards` attribute described in _[Secondary storage backends](https://ccache.dev/manual/latest.html#_secondary_storage_backends)_.
 
 **NOTE**: Since Redis is single-threaded, you might need to run more than one instance per server.
-See for instance <https://redis.com/blog/redis-architecture-13-years-later/>, it is not recommended to have more than 25 GB per process.
+See for instance _[13 Years Later – Does Redis Need a New Architecture?](https://redis.com/blog/redis-architecture-13-years-later/) which recommends not having more than 25 GB per Redis process.
 
 **TODO**: Maybe write some recommendation about [persistence](https://redis.io/topics/persistence)?
 
@@ -43,21 +43,22 @@ pool:
 With this `nutcracker.yml`, connections to localhost (127.0.0.1) will be forwarded to server1 (1.2.3.4) and server2 (5.6.7.8). The weights (3 and 4 in the example) can be either 1 for all servers (even distribution) or the allocated memory for each in case of different sizes.
 
 
-## Alternative Servers
+## Alternative servers
 
-Most are using [LevelDB](https://github.com/google/leveldb) or [RocksDB](https://github.com/facebook/rocksdb), for the disk storage.
-Some of these also offer [memory-mapped](https://en.wikipedia.org/wiki/Memory-mapped_file) databases.
+Most alternative servers use [LevelDB](https://github.com/google/leveldb) or [RocksDB](https://github.com/facebook/rocksdb) for the disk storage. Some also offer [memory-mapped](https://en.wikipedia.org/wiki/Memory-mapped_file) databases.
 
 ### Redis Enterprise
 
-Commercial (not Open Source) has something called [Redis on Flash](https://docs.redis.com/latest/rs/concepts/memory-performance/redis-flash/)
+Commercial Redis (not Open Source) has something called [Redis on Flash](https://docs.redis.com/latest/rs/concepts/memory-performance/redis-flash/).
 
 ### Redis with NDS
 
-See https://github.com/mpalmer/redis/tree/nds-2.6 and [LMDB](https://github.com/LMDB/lmdb) (liblmdb)
+See [REDIS-NDS](https://github.com/mpalmer/redis/tree/nds-2.6) and [LMDB](https://github.com/LMDB/lmdb) (liblmdb).
 
-* _["Redis Rethought: Exciting Extremes with Larger-Than-Memory Datasets"](https://www.anchor.com.au/blog/2013/04/redis-rethought-exciting-extremes-with-larger-than-memory-datasets/)_
-* _["Second strike with Lightning!" (Replacing Kyoto Cabinet with LMDB)](https://www.anchor.com.au/blog/2013/05/second-strike-with-lightning/)_
+References:
+
+* _[Redis Rethought: Exciting Extremes with Larger-Than-Memory Datasets](https://www.anchor.com.au/blog/2013/04/redis-rethought-exciting-extremes-with-larger-than-memory-datasets/)_
+* _[Second strike with Lightning!](https://www.anchor.com.au/blog/2013/05/second-strike-with-lightning/)_ (replacing Kyoto Cabinet with LMDB)
 
 ### KeyDB
 
@@ -101,12 +102,12 @@ High availability and cross-datacenter replication:
 
 ## Redis Cluster Proxy
 
-[Redis Cluster](https://redis.io/docs/manual/scaling/) is a deployment topology, that needs client support.
-It has both master nodes and replica nodes in the cluster, always communicating with each-other...
+[Redis Cluster](https://redis.io/docs/manual/scaling/) is a deployment topology that needs client support. It has both master nodes and replica nodes in the cluster, always communicating with each other.
 
-This client support is **not** available in ccache directly.
+This client support is **not** available in ccache directly. However, you can use [redis-cluster-proxy](https://github.com/RedisLabs/redis-cluster-proxy) to communicate with such a cluster. It will handle the connection to the cluster and provides a regular address such as `127.0.0.1:7777`.
 
-You can use [redis-cluster-proxy](https://github.com/RedisLabs/redis-cluster-proxy) to communicate with such a cluster.
-It will handle the connection to the cluster, and provides a regular address (here `127.0.0.1:7777`)
+Example:
 
-`redis-cluster-proxy --bind 127.0.0.1 --port 7777 127.0.0.1:7000`
+```
+redis-cluster-proxy --bind 127.0.0.1 --port 7777 127.0.0.1:7000
+```
