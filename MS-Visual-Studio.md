@@ -18,7 +18,7 @@ ccache supports caching compilation output of MSVC since version 4.6.
   * Eg. `cp c:\ProgramData\chocolatey\lib\ccache\tools\ccache-4.6.1-windows-x86_64\ccache.exe \ProgramData\chocolatey\bin\cl.exe`
 * Make `MSBuild` use this copy of `ccache.exe` as the compiler. Assuming the path is `c:\ProgramData\chocolatey\bin`, either:
   1) `msbuild /p:CLToolPath=c:\ProgramData\chocolatey\bin ...`, or:
-  2) Create Directory.Build.props file adjacent to or above your project file with the following contents:
+  2) Create a file called `Directory.Build.props` adjacent to or above your project file with the following contents:
 ```
 <Project>
   <PropertyGroup>
