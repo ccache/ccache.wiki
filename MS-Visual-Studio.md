@@ -19,27 +19,27 @@ ccache supports caching compilation output of MSVC since version 4.6.
 * Make MSBuild use this copy of `ccache.exe` as the compiler. Assuming the path is `c:\ProgramData\chocolatey\bin`, either:
   1) `msbuild /p:CLToolPath=c:\ProgramData\chocolatey\bin ...`, or
   2) Create a file called `Directory.Build.props` adjacent to or above your project file with the following contents:
-    ```xml
-    <Project>
-      <PropertyGroup>
-        <CLToolPath>C:\ProgramData\chocolatey\bin\</CLToolPath>
-      </PropertyGroup>
+        ```xml
+        <Project>
+          <PropertyGroup>
+            <CLToolPath>C:\ProgramData\chocolatey\bin\</CLToolPath>
+          </PropertyGroup>
 
-      <!-- The following will set the needed properties described in Tips above. -->
-      <!-- Creation of a precompiled header will have to be disabled separately. -->
-      <PropertyGroup>
-        <UseMultiToolTask>true</UseMultiToolTask>
-      </PropertyGroup>
-      <ItemDefinitionGroup>
-        <ClCompile>
-          <DebugInformationFormat>OldStyle</DebugInformationFormat>
-          <ForcedIncludeFiles />
-          <ObjectFileName>$(IntDir)%(FileName).obj</ObjectFileName>
-          <PrecompiledHeader>NotUsing</PrecompiledHeader>
-        </ClCompile>
-      </ItemDefinitionGroup>
-    </Project>
-    ```
+          <!-- The following will set the needed properties described in Tips above. -->
+          <!-- Creation of a precompiled header will have to be disabled separately. -->
+          <PropertyGroup>
+            <UseMultiToolTask>true</UseMultiToolTask>
+          </PropertyGroup>
+          <ItemDefinitionGroup>
+            <ClCompile>
+              <DebugInformationFormat>OldStyle</DebugInformationFormat>
+              <ForcedIncludeFiles />
+              <ObjectFileName>$(IntDir)%(FileName).obj</ObjectFileName>
+              <PrecompiledHeader>NotUsing</PrecompiledHeader>
+            </ClCompile>
+          </ItemDefinitionGroup>
+        </Project>
+        ```
 
 ### Alternative 2: Add ccache.exe as a prefix
 
