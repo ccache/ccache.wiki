@@ -9,6 +9,7 @@ ccache supports caching compilation output of MSVC since version 4.6.
 * Do not use any forced included files (`/FI`)
 * Compile a single file at a time, by using `msbuild /p:UseMultiToolTask=true`
   - If you use a project file, include `%(Filename)` within `<ObjectFileName>`
+* If using Visual Studio with incremental builds, ensure the cache is located within `%TEMP%`. Visual Studio tracks compilation inputs and outputs via syscall hooks and will treat ccache's auxiliary outputs as relevant, such as statistics files and temporary outputs. When these files are updated or removed by ccache, Visual Studio will consider the sources dirty and trigger unnecessary rebuilds.
 
 ## Usage
 
