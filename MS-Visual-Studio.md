@@ -42,6 +42,11 @@ ccache supports caching compilation output of MSVC since version 4.6.
         </Project>
         ```
 
+### Important
+
+* Versions prior to v4.7 require masquerading ccache executable (renamed to `cl.exe`) to be outside of system PATH. Note that Chocolatey provides an option to insert `c:\ProgramData\chocolatey\bin` (path used in examples) into system PATH during installation. In such case you may use a direct ccache path, for example `C:\ProgramData\chocolatey\lib\ccache\tools\ccache-4.6.3-windows-x86_64` or upgrade to v4.7 or later.
+* `/p:CLToolExe` can not be used. Always use `/p:CLToolPath` alone when invoking msbuild.
+
 ### Alternative 2: Add ccache.exe as a prefix
 
 Configure your build tool to use `CC="ccache.exe cl.exe"` or whatever else is needed to prefix the compilation command with `ccache.exe`.
