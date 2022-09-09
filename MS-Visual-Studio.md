@@ -13,6 +13,25 @@ ccache supports caching compilation output of MSVC since version 4.6.
 
 ## Usage
 
+When using CMake, you can add the following CMake code to enable `ccache` usage:
+
+```cmake
+find_program(ccache_exe ccache)
+if (ccache_exe)
+  file(COPY_FILE
+    ${ccache_exe} ${CMAKE_BINARY_DIR}/cl.exe
+    ONLY_IF_DIFFERENT)
+
+  set(CMAKE_VS_GLOBALS
+    "CLToolExe=cl.exe"
+    "CLToolPath=${CMAKE_BINARY_DIR}"
+    "TrackFileAccess=false"
+    "UseMultiToolTask=true"
+    "DebugInformationFormat=OldStyle"
+  )
+endif()
+```
+
 ### Alternative 1: Masquerade as the compiler
 
 * Make a copy of (or link to) `ccache.exe` called `cl.exe` in a directory that is not in `%PATH%`.
