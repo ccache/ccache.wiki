@@ -26,6 +26,21 @@ See for instance _[13 Years Later – Does Redis Need a New Architecture?](https
 
 **TODO**: Maybe write some recommendation about [persistence](https://redis.io/topics/persistence)?
 
+Options:
+
+* RDB (Redis Database): The RDB persistence performs point-in-time snapshots of your dataset at specified intervals.
+
+* AOF (Append Only File): The AOF persistence logs every write operation received by the server, that will be played again at server startup, reconstructing the original dataset. 
+
+* None (No Persistence): The database is kept in-memory only, and deleted when the server is restarted for any reason.
+
+* NDS (Naive Disk Store): The NDS persistence is implemented by persisting every change to a key to an on-disk
+database, through a periodic "flush" of all keys that have changed (controlled by the same logic as RDB dumps).
+
+Note:
+
+The NDS is based on a _patched_ version of Redis. There are also other alternative Redis-compatible disk-based databases.
+
 ## Twemproxy
 
 As an alternative to ccache's own client-side partitioning support via the `shards` attribute, you can use proxy-assisted partitioning with a local proxy like [twemproxy (nutcracker)](https://github.com/twitter/twemproxy). Configuration looks something like this:
