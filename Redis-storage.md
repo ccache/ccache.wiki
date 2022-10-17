@@ -1,12 +1,12 @@
 Ccache 4.4+ has support for using the Redis protocol to communicate with a server for the purpose of sharing cache results with others. This page contains hints on how to set up such a server for use with ccache.
 
-See the _[Secondary storage backends](https://ccache.dev/manual/latest.html#_secondary_storage_backends)_ section in the ccache manual for details on how to configure ccache.
+See the _[Remote storage backends](https://ccache.dev/manual/latest.html#_remote_storage_backends)_ section in the ccache manual for details on how to configure ccache.
 
 See also [HTTP storage](https://github.com/ccache/ccache/wiki/HTTP-storage).
 
 ## Redis
 
-[Redis](https://redis.io) is an open source data store server that can be used as an [LRU cache](https://redis.io/topics/lru-cache) for secondary ccache storage.
+[Redis](https://redis.io) is an open source data store server that can be used as an [LRU cache](https://redis.io/topics/lru-cache) for remote ccache storage.
 
 1. Add something like this to the Redis configuration:
 
@@ -17,9 +17,9 @@ See also [HTTP storage](https://github.com/ccache/ccache/wiki/HTTP-storage).
    maxmemory-policy allkeys-lru
    ```
 
-2. Add `secondary_storage = redis://YOUR_SERVER` to your ccache configuration (or set `CCACHE_SECONDARY_STORAGE=redis://YOUR_SERVER` if you're using environment variables).
+2. Add `remote_storage = redis://YOUR_SERVER` to your ccache configuration (or set `CCACHE_REMOTE_STORAGE=redis://YOUR_SERVER` if you're using environment variables).
 
-**NOTE**: Since Redis is an in-memory database it may not be a good idea to use a single server for a large caches but instead set up a server cluster. That can be done with the `shards` attribute described in _[Secondary storage backends](https://ccache.dev/manual/latest.html#_secondary_storage_backends)_.
+**NOTE**: Since Redis is an in-memory database it may not be a good idea to use a single server for a large caches but instead set up a server cluster. That can be done with the `shards` attribute described in _[Remote storage backends](https://ccache.dev/manual/latest.html#_remote_storage_backends)_.
 
 **NOTE**: Since Redis is single-threaded, you might need to run more than one instance per server.
 See for instance _[13 Years Later – Does Redis Need a New Architecture?](https://redis.com/blog/redis-architecture-13-years-later/) which recommends not having more than 25 GB per Redis process.
