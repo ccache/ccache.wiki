@@ -10,18 +10,30 @@ See also [Redis storage](https://github.com/ccache/ccache/wiki/Redis-storage).
 
 1. Add something similar to this to the `server` part of the configuration:
 
-   ```cfg
-   location /cache/ {
-     # Where to store cache files (must exist with proper file permissions already):
-     root /path/to/cache/directory;
-     # Enable needed HTTP methods:
-     dav_methods PUT DELETE;
-     # Allow creating subdirectories:
-     create_full_put_path on;
-     # Allow up to 100 MiB of cache:
-     client_max_body_size 100M;
-   }
-   ```
+    ```cfg
+    location /cache/ {
+      # Where to store cache files (must exist with proper file permissions already):
+      alias /path/to/cache/directory/;
+      # Enable needed HTTP methods:
+      dav_methods PUT DELETE;
+      # Allow creating subdirectories:
+      create_full_put_path on;
+      # Allow individual cache entries to be up to 100 MiB:
+      client_max_body_size 100M;
+    }
+    ```
+
+    To require authentication to write, create an [htpasswd file](https://docs.nginx.com/nginx/admin-guide/security-controls/configuring-http-basic-authentication/) and add something like this to the `location` block:
+
+    ```cfg
+    # Allow all to read:
+    dav_access user:rw group:rw all:r;
+    # Allow specific users to write:
+    limit_except GET HEAD {
+      auth_basic "Ccache remote storage";
+      auth_basic_user_file /path/to/htpasswd;
+    }
+    ```
 
 2. Add `remote_storage = http://YOUR_SERVER/cache/` to your ccache configuration (or set `CCACHE_REMOTE_STORAGE=http://YOUR_SERVER/cache/` if you're using environment variables).
 
