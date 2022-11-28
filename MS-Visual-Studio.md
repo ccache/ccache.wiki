@@ -11,7 +11,7 @@ Make a copy of (or link to) `ccache.exe` called `cl.exe`. If you use a ccache ve
 Example:
 
 ```
-cp C:\ProgramData\chocolatey\lib\ccache\tools\ccache-4.6.1-windows-x86_64\ccache.exe C:\ProgramData\chocolatey\bin\cl.exe
+cp C:\ProgramData\chocolatey\lib\ccache\tools\ccache-4.7.4-windows-x86_64\ccache.exe C:\ProgramData\chocolatey\bin\cl.exe
 ```
 
 Then configure your IDE or build system to use `C:\ProgramData\chocolatey\bin\cl.exe` as the compiler.
