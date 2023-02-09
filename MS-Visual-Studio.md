@@ -2,19 +2,27 @@ ccache supports caching the output of the Microsoft Visual Studio Compiler (MSVC
 
 ## Installation
 
-Install ccache from https://ccache.dev/download.html or perhaps https://community.chocolatey.org/packages/ccache.
+Install ccache from [the download page](https://ccache.dev/download.html). Alternatively, install via [Chocolatey](https://community.chocolatey.org/packages/ccache), but bear in mind that ccache then gets run via a [shim executable](https://docs.chocolatey.org/en-us/features/shim) which slows down execution somewhat.
 
 ### Alternative 1: Masquerade as the compiler
 
-Make a copy of (or link to) `ccache.exe` called `cl.exe`. If you use a ccache version older than 4.7, place `cl.exe` in a directory that is not in `%PATH%`.
+Make a copy of (or link to) `ccache.exe` called `cl.exe`.
 
 Example:
 
 ```
-cp C:\ProgramData\chocolatey\lib\ccache\tools\ccache-4.7.4-windows-x86_64\ccache.exe C:\ProgramData\chocolatey\bin\cl.exe
+copy ccache.exe C:\some\folder\cl.exe
 ```
 
-Then configure your IDE or build system to use `C:\ProgramData\chocolatey\bin\cl.exe` as the compiler.
+Then configure your IDE or build system to use `C:\some\folder\cl.exe` as the compiler.
+
+If you're using Chocolatey you can copy the executable from `C:\ProgramData\chocolatey\lib\ccache\tools\ccache-*`, e.g.:
+
+```
+copy C:\ProgramData\chocolatey\lib\ccache\tools\ccache-4.7.4-windows-x86_64\ccache.exe C:\some\folder\cl.exe
+```
+
+**Important:** If you're using ccache installed via Chocolatey, don't copy `C:\ProgramData\chocolatey\bin\ccache.exe` since that's a [shim executable](https://docs.chocolatey.org/en-us/features/shim) that can't be used with another name.
 
 ### Alternative 2: Add ccache.exe as a prefix
 
