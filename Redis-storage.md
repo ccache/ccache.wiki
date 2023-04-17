@@ -22,7 +22,7 @@ See also [HTTP storage](https://github.com/ccache/ccache/wiki/HTTP-storage).
 **NOTE**: Since Redis is an in-memory database it may not be a good idea to use a single server for a large caches but instead set up a server cluster. That can be done with the `shards` attribute described in _[Remote storage backends](https://ccache.dev/manual/latest.html#_remote_storage_backends)_.
 
 **NOTE**: Since Redis is single-threaded, you might need to run more than one instance per server.
-See for instance _[13 Years Later – Does Redis Need a New Architecture?](https://redis.com/blog/redis-architecture-13-years-later/) which recommends not having more than 25 GB per Redis process.
+See for instance _[13 Years Later – Does Redis Need a New Architecture?](https://redis.com/blog/redis-architecture-13-years-later/)_ which recommends not having more than 25 GB per Redis process.
 
 **TODO**: Maybe write some recommendation about [persistence](https://redis.io/topics/persistence)?
 
