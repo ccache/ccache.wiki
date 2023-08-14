@@ -81,7 +81,7 @@ References:
 
 ### SSDB
 
-**TODO**: https://ssdb.io
+**TODO**: https://github.com/ideawu/ssdb
 
 ### Ardb
 
