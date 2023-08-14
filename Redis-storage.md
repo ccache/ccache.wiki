@@ -77,7 +77,7 @@ References:
 
 ### KeyDB
 
-**TODO**: https://keydb.dev
+**TODO**: https://github.com/Snapchat/KeyDB
 
 ### SSDB
 
