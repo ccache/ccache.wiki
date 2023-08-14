@@ -72,8 +72,8 @@ See [REDIS-NDS](https://github.com/mpalmer/redis/tree/nds-2.6) and [LMDB](https:
 
 References:
 
-* _[Redis Rethought: Exciting Extremes with Larger-Than-Memory Datasets](https://www.anchor.com.au/blog/2013/04/redis-rethought-exciting-extremes-with-larger-than-memory-datasets/)_
-* _[Second strike with Lightning!](https://www.anchor.com.au/blog/2013/05/second-strike-with-lightning/)_ (replacing Kyoto Cabinet with LMDB)
+* _[Redis Rethought: Exciting Extremes with Larger-Than-Memory Datasets](https://web.archive.org/web/20230327023434/https://www.anchor.com.au/blog/2013/04/redis-rethought-exciting-extremes-with-larger-than-memory-datasets/)_
+* _[Second strike with Lightning!](https://web.archive.org/web/20230327022727/https://www.anchor.com.au/blog/2013/05/second-strike-with-lightning/)
 
 ### KeyDB
 
