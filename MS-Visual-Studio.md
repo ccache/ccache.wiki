@@ -74,7 +74,7 @@ Other tips:
 
 ## Usage with CMake
 
-When using CMake, you can add the following CMake code to enable `ccache`:
+When using CMake, you can add the following CMake code to enable `ccache` and set the appropriate value for [CMAKE_MSVC_DEBUG_INFORMATION_FORMAT](https://cmake.org/cmake/help/latest/variable/CMAKE_MSVC_DEBUG_INFORMATION_FORMAT.html):
 
 ```cmake
 find_program(ccache_exe ccache)
@@ -82,6 +82,11 @@ if(ccache_exe)
   file(COPY_FILE
     ${ccache_exe} ${CMAKE_BINARY_DIR}/cl.exe
     ONLY_IF_DIFFERENT)
+
+  # By default visual studio generators will use /Zi which is not compatible
+  # with ccache for whatever reason.
+  message(STATUS "Setting MSVC debug information format to 'Embedded'")
+  set(CMAKE_MSVC_DEBUG_INFORMATION_FORMAT "$<$<CONFIG:Debug,RelWithDebInfo>:Embedded>")
 
   set(CMAKE_VS_GLOBALS
     "CLToolExe=cl.exe"
