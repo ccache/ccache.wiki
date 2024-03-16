@@ -32,7 +32,7 @@ Configure your build tool to use `CC="ccache.exe cl.exe"` or whatever else is ne
 
 Install ccache according to _Alternative 1: Masquerade as the compiler_ above. Assuming the path is `C:\ProgramData\chocolatey\bin`, either:
 
-1. Use `msbuild /p:CLToolPath=C:\ProgramData\chocolatey\bin ...`, or
+1. Use `msbuild /p:CLToolPath=C:\ProgramData\chocolatey\bin /p:UseMultiToolTask=true /p:TrackFileAccess=false ...`, or
 2. Create a file called `Directory.Build.props` adjacent to or above your project file with the following contents:
 
     ```xml
@@ -44,7 +44,8 @@ Install ccache according to _Alternative 1: Masquerade as the compiler_ above. A
       <!-- The following will set the needed properties described in Tips above. -->
       <!-- Creation of a precompiled header will have to be disabled separately. -->
       <PropertyGroup>
-        <UseMultiToolTask>true</UseMultiToolTask>
+        <UseMultiToolTask>true</UseMultiToolTask>            
+        <TrackFileAccess>false</TrackFileAccess>
       </PropertyGroup>
       <ItemDefinitionGroup>
         <ClCompile>
