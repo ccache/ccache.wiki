@@ -41,9 +41,12 @@ Configure your build tool to use `CC="ccache.exe cl.exe"` or whatever else is ne
 ```bat
 set CC=full_path_of_ccache_cl_wrapper.bat
 set CXX=full_path_of_ccache_cl_wrapper.bat
-
+: You may need set VCPKG_KEEP_ENV_VARS
 do your work here
 ```
+
+Ref: https://learn.microsoft.com/en-us/vcpkg/users/config-environment#vcpkg_keep_env_vars
+
 ## Usage with Visual Studio
 
 Install ccache according to _Alternative 1: Masquerade as the compiler_ above. Assuming the path is `C:\ProgramData\chocolatey\bin`, either:
