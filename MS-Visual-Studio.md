@@ -24,34 +24,30 @@ copy C:\ProgramData\chocolatey\lib\ccache\tools\ccache-4.7.4-windows-x86_64\ccac
 
 **Important:** If you're using ccache installed via Chocolatey, don't copy `C:\ProgramData\chocolatey\bin\ccache.exe` since that's a [shim executable](https://docs.chocolatey.org/en-us/features/shim) that can't be used with another name.
 
-### Alternative 2: Add ccache.exe as a prefix
+### Alternative 2: Make a wrapper script
 
-**Important:** This failed with vcpkg, self test failed
-Configure your build tool to use `CC="ccache.exe cl.exe"` or whatever else is needed to prefix the compilation command with `ccache.exe`.
+Create a wrapper file
 
-**Important:** A better and more robust way is to create a wrapper file and use it as CC/CXX, this works with vcpkg
-
-[ccache_cl_wrapper.bat](https://github.com/medlab/daily-scripts-4-us/blob/main/ccache/ccache_cl_wrapper.bat)
 ```bat
 @echo off
 %~dp0\ccache.exe cl.exe %*
 ```
 
-**vcpkg self-test should work and vcpkg with cmake ninja generator should work now**
+Then set `CC` and `CXX` to the wrapper script:
+
 ```bat
 set CC=full_path_of_ccache_cl_wrapper.bat
 set CXX=full_path_of_ccache_cl_wrapper.bat
-: You may need set VCPKG_KEEP_ENV_VARS
+: You may need set VCPKG_KEEP_ENV_VARS, see below
 do your work here
 ```
 
-Ref: https://learn.microsoft.com/en-us/vcpkg/users/config-environment#vcpkg_keep_env_vars
+Reference: https://learn.microsoft.com/en-us/vcpkg/users/config-environment#vcpkg_keep_env_vars
 
 ## Usage with Visual Studio
 
 Install ccache according to _Alternative 1: Masquerade as the compiler_ above. Assuming the path is `C:\ProgramData\chocolatey\bin`, either:
 
-**Important:** msbuild command line can not do all the work of Directory.Build.props
 1. Use `msbuild /p:CLToolPath=C:\ProgramData\chocolatey\bin /p:UseMultiToolTask=true /p:TrackFileAccess=false ...`, or
 2. Create a file called `Directory.Build.props` adjacent to or above your project file with the following contents:
 
@@ -77,6 +73,7 @@ Install ccache according to _Alternative 1: Masquerade as the compiler_ above. A
       </ItemDefinitionGroup>
     </Project>
     ```
+Using `Directory.Build.props` is preferable since it's not possible to specify all recommended settings there.
 
 Important:
 
@@ -126,4 +123,4 @@ endif()
 * https://docs.microsoft.com/en-us/cpp/build/reference/mp-build-with-multiple-processes?view=msvc-170&viewFallbackFrom=vs-2019
 * https://docs.microsoft.com/en-us/cpp/build/reference/compiler-options-listed-by-category?view=msvc-170
 * https://docs.microsoft.com/en-us/visualstudio/msbuild/msbuild-command-line-reference?view=vs-2022
-* https://github.com/medlab/daily-scripts-4-us/tree/main?tab=readme-ov-file#speed-you-windows-c-build-by-ccache-like-toolsimprove
+
