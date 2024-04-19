@@ -78,6 +78,8 @@ References:
 
 See [REDIS-NDS](https://github.com/mpalmer/redis/tree/nds-2.6) and [LMDB](https://github.com/LMDB/lmdb) (liblmdb).
 
+Updated version [REDIS-NDS](https://github.com/afbjorklund/redis/tree/nds-7.0) (2.6->7.0)
+
 References:
 
 * _[Redis Rethought: Exciting Extremes with Larger-Than-Memory Datasets](https://web.archive.org/web/20230327023434/https://www.anchor.com.au/blog/2013/04/redis-rethought-exciting-extremes-with-larger-than-memory-datasets/)_
