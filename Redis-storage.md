@@ -64,7 +64,15 @@ Most alternative servers use [LevelDB](https://github.com/google/leveldb) or [Ro
 
 ### Redis Enterprise
 
-Commercial Redis (not Open Source) has something called [Redis on Flash](https://docs.redis.com/latest/rs/concepts/memory-performance/redis-flash/).
+Commercial Redis (not Open Source) had something called ["Redis on Flash"](https://web.archive.org/web/20220925144656/https://docs.redis.com/latest/rs/databases/redis-on-flash/).
+
+The feature is now called [Auto Tiering](https://redis.io/docs/latest/operate/rs/databases/auto-tiering/), and changed from RocksDB to [Speedb](https://www.speedb.io/).
+
+References:
+
+* https://redis.io/blog/introducing-auto-tiering/
+
+* https://redis.io/blog/redis-on-flash-now-3-7x-faster/
 
 ### Redis with NDS
 
