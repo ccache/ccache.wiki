@@ -85,6 +85,9 @@ References:
 * _[Redis Rethought: Exciting Extremes with Larger-Than-Memory Datasets](https://web.archive.org/web/20230327023434/https://www.anchor.com.au/blog/2013/04/redis-rethought-exciting-extremes-with-larger-than-memory-datasets/)_
 * _[Second strike with Lightning!](https://web.archive.org/web/20230327022727/https://www.anchor.com.au/blog/2013/05/second-strike-with-lightning/)_ (replacing Kyoto Cabinet with LMDB)
 
+* _[In-Memory Microbenchmark](http://www.lmdb.tech/bench/inmem/)_
+* _[On-Disk Microbenchmark](http://www.lmdb.tech/bench/ondisk/)_
+
 ### KeyDB
 
 **TODO**: https://github.com/Snapchat/KeyDB
