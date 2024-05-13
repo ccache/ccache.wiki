@@ -41,22 +41,6 @@ Note:
 
 The NDS is based on a _patched_ version of Redis. There are also other alternative Redis-compatible disk-based databases.
 
-## Twemproxy
-
-As an alternative to ccache's own client-side partitioning support via the `shards` attribute, you can use proxy-assisted partitioning with a local proxy like [twemproxy (nutcracker)](https://github.com/twitter/twemproxy). Configuration looks something like this:
-
-```yaml
-pool:
-  listen: 127.0.0.1:6379
-  preconnect: true
-  redis: true
-  servers:
-    - 1.2.3.4:6379:3 server1
-    - 5.6.7.8:6379:4 server2
-```
-
-With this `nutcracker.yml`, connections to localhost (127.0.0.1) will be forwarded to server1 (1.2.3.4) and server2 (5.6.7.8). The weights (3 and 4 in the example) can be either 1 for all servers (even distribution) or the allocated memory for each in case of different sizes.
-
 ## Aerospike
 
 [Aerospike](https://aerospike.com/) is an open source database that can be used for remote ccache storage, both memory and disk based.
@@ -138,7 +122,25 @@ High availability and cross-datacenter replication:
 
 **TODO**: https://github.com/Netflix/dynomite
 
-## Redis Cluster Proxy
+## Proxy
+
+### Twemproxy
+
+As an alternative to ccache's own client-side partitioning support via the `shards` attribute, you can use proxy-assisted partitioning with a local proxy like [twemproxy (nutcracker)](https://github.com/twitter/twemproxy). Configuration looks something like this:
+
+```yaml
+pool:
+  listen: 127.0.0.1:6379
+  preconnect: true
+  redis: true
+  servers:
+    - 1.2.3.4:6379:3 server1
+    - 5.6.7.8:6379:4 server2
+```
+
+With this `nutcracker.yml`, connections to localhost (127.0.0.1) will be forwarded to server1 (1.2.3.4) and server2 (5.6.7.8). The weights (3 and 4 in the example) can be either 1 for all servers (even distribution) or the allocated memory for each in case of different sizes.
+
+### Redis Cluster Proxy
 
 [Redis Cluster](https://redis.io/docs/manual/scaling/) is a deployment topology that needs client support. It has both master nodes and replica nodes in the cluster, always communicating with each other.
 
