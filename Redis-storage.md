@@ -57,6 +57,16 @@ pool:
 
 With this `nutcracker.yml`, connections to localhost (127.0.0.1) will be forwarded to server1 (1.2.3.4) and server2 (5.6.7.8). The weights (3 and 4 in the example) can be either 1 for all servers (even distribution) or the allocated memory for each in case of different sizes.
 
+## Aerospike
+
+[Aerospike](https://aerospike.com/) is an open source database that can be used for remote ccache storage, both memory and disk based.
+
+* <https://github.com/aerospike/aerospike-server>
+
+One can use the Redis backend with the "skyhook" proxy, or a custom ccache Aerospike backend using [libaerospike](https://github.com/aerospike/aerospike-client-c).
+
+* <https://github.com/aerospike-community/skyhook>
+
 
 ## Alternative servers
 
