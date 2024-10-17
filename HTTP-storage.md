@@ -1,12 +1,10 @@
 Ccache 4.4+ has support for using HTTP to communicate with a server for the purpose of sharing cache results with others. This page contains hints on how to set up such a server for use with ccache.
-In general, ccache will use the HEAD and GET HTTP verbs to read from the cache server.
-To optionally also update cache entries, ccache will use the PUT verb, and furthermore, ccache may use the DELETE verb.
-Thus, any simple HTTP server can be used read-only by ccache, while read-write usage requires the further verbs usually provided by, e.g., WebDav servers.
-Not that ccache will not explicitly create non-existent directories via [MKCOL](https://en.wikipedia.org/wiki/WebDAV#Implementation) or the like, so you may need to pre-create any needed directories on the server if it cannot be configured to automatically create them (see the NGINX configuration below).
-Note that ccache does not directly support HTTPS, but this can be worked-around via a local reverse proxy as detailed on the bottom of this page.
 
-See the [remote storage backends](https://ccache.dev/manual/latest.html#_remote_storage_backends) section in the ccache manual for details on how to configure ccache. 
-See also the Wiki page on [Redis storage](https://github.com/ccache/ccache/wiki/Redis-storage).
+In general, ccache will use the HEAD and GET HTTP verbs to read from the cache server. To optionally also update cache entries, ccache will use the PUT verb, and furthermore, ccache may use the DELETE verb. Thus, any simple HTTP server can be used read-only by ccache, while read-write usage requires the further verbs usually provided by, e.g., WebDAV servers. Note that ccache will not explicitly create non-existent directories via [MKCOL](https://en.wikipedia.org/wiki/WebDAV#Implementation) or the like, so you may need to precreate any needed directories on the server if it cannot be configured to automatically create them (see the NGINX configuration below).
+
+Note that ccache does not directly support HTTPS, but this can be worked around via a local reverse proxy as detailed on the bottom of this page.
+
+See the [remote storage backends](https://ccache.dev/manual/latest.html#_remote_storage_backends) section in the ccache manual for details on how to configure ccache.  See also the Wiki page on [Redis storage](https://github.com/ccache/ccache/wiki/Redis-storage).
 
 ## NGINX
 
@@ -86,19 +84,22 @@ To use [Google Cloud Storage](https://cloud.google.com/storage), set the `bearer
 
 TODO: Add example.
 
-## HTTPS Servers
+## HTTPS servers
 
-While ccache does not directly support HTTPS, this can be worked-around via a local reverse proxy.
+While ccache does not directly support HTTPS, this can be worked around via a local reverse proxy.
+
 A simple example is [mitmproxy](https://docs.mitmproxy.org/stable/concepts-modes/#reverse-proxy) (which is here only used as system-independent tool to wrap HTTPS traffic, not for actually monitoring traffic), while basically any reverse proxy that supports the HTTP verbs used by ccache will work.
-```bash
-mitmdump --mode reverse:https://my-ccache-http-server.com@44443 &
-export CCACHE_SECONDARY_STORAGE=http://127.0.0.1:44443
+
+Here is how you could use mitmproxy:
+
+```console
+$ mitmdump --mode reverse:https://my-ccache-http-server.com@44443 &
+$ export CCACHE_REMOTE_STORAGE=http://127.0.0.1:44443
 # now do your build as usual
 ```
-Note that by default mitmdump will log any requests to the console, which might be useful for debugging whether the reverse proxy is actually used and works. This can be turned off via `--set flow_detail 0`.
 
-## Arbitrary Backends
+Note that by default mitmdump will log any requests to the console, which might be useful for debugging whether the reverse proxy is actually used and works. This can be turned off with `--set flow_detail 0`.
 
-You can also write a simple HTTP server that supports HEAD and GET (and optionally PUT and DELETE) to adapt arbitrary backends for usage with ccache.
-Note that the server should optimally be running in the background for the whole time of a ccache-enabled build.
-See issue [#1214](https://github.com/ccache/ccache/issues/1214#issuecomment-2399823362) for more information on alternative backends.
+## Arbitrary backends
+
+You can also write a simple HTTP server that supports HEAD and GET (and optionally PUT and DELETE) to adapt arbitrary backends for usage with ccache. Note that the server should optimally be running in the background for the whole time of a ccache-enabled build. See also [this comment on issue #1214](https://github.com/ccache/ccache/issues/1214#issuecomment-2399823362) for more information on alternative backends.
