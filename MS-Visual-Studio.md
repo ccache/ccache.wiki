@@ -48,7 +48,7 @@ Reference: https://learn.microsoft.com/en-us/vcpkg/users/config-environment#vcpk
 
 Install ccache according to _Alternative 1: Masquerade as the compiler_ above. Assuming the path is `C:\ProgramData\chocolatey\bin`, either:
 
-1. Use `msbuild /p:CLToolPath=C:\ProgramData\chocolatey\bin /p:UseMultiToolTask=true /p:TrackFileAccess=false ...`, or
+1. Use `msbuild /p:CLToolPath=C:\ProgramData\chocolatey\bin /p:UseMultiToolTask=true ...`, or
 2. Create a file called `Directory.Build.props` adjacent to or above your project file with the following contents:
 
     ```xml
@@ -61,7 +61,6 @@ Install ccache according to _Alternative 1: Masquerade as the compiler_ above. A
       <!-- Creation of a precompiled header will have to be disabled separately. -->
       <PropertyGroup>
         <UseMultiToolTask>true</UseMultiToolTask>            
-        <TrackFileAccess>false</TrackFileAccess>
       </PropertyGroup>
       <ItemDefinitionGroup>
         <ClCompile>
@@ -109,7 +108,6 @@ if(ccache_exe)
   set(CMAKE_VS_GLOBALS
     "CLToolExe=cl.exe"
     "CLToolPath=${CMAKE_BINARY_DIR}"
-    "TrackFileAccess=false"
     "UseMultiToolTask=true"
     "DebugInformationFormat=OldStyle"
   )
