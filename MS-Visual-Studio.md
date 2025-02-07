@@ -72,7 +72,7 @@ Install ccache according to _Alternative 1: Masquerade as the compiler_ above. A
       </ItemDefinitionGroup>
     </Project>
     ```
-Using `Directory.Build.props` is preferable since it's not possible to specify all recommended settings there.
+Using `Directory.Build.props` is preferable since it's possible to specify all recommended settings there.
 
 Important:
 
