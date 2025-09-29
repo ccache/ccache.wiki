@@ -91,7 +91,7 @@ Other tips:
 
 ## Usage with CMake
 
-When using CMake, you can add the following CMake code to enable `ccache` and set the appropriate value for [CMAKE_MSVC_DEBUG_INFORMATION_FORMAT](https://cmake.org/cmake/help/latest/variable/CMAKE_MSVC_DEBUG_INFORMATION_FORMAT.html):
+When using CMake, you can add the following CMake code to enable `ccache` and set the appropriate value for [CMAKE_MSVC_DEBUG_INFORMATION_FORMAT](https://cmake.org/cmake/help/latest/variable/CMAKE_MSVC_DEBUG_INFORMATION_FORMAT.html) (for this to work ensure project is either using cmake 3.25+ or [`CMP0141`](https://cmake.org/cmake/help/latest/policy/CMP0141.html) policy is set to `NEW`):
 
 ```cmake
 find_program(ccache_exe ccache)
