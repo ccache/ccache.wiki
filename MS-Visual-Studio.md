@@ -109,7 +109,6 @@ if(ccache_exe)
     "CLToolExe=cl.exe"
     "CLToolPath=${CMAKE_BINARY_DIR}"
     "UseMultiToolTask=true"
-    "DebugInformationFormat=OldStyle"
   )
 endif()
 ```
