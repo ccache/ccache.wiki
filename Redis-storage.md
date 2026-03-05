@@ -17,7 +17,7 @@ See also [HTTP storage](https://github.com/ccache/ccache/wiki/HTTP-storage).
    maxmemory-policy allkeys-lru
    ```
 
-2. Add `remote_storage = redis://YOUR_SERVER` to your ccache configuration (or set `CCACHE_REMOTE_STORAGE=redis://YOUR_SERVER` if you're using environment variables).
+2. Add `secondary_storage = redis://YOUR_SERVER` to your ccache configuration (or set `CCACHE_REMOTE_STORAGE=redis://YOUR_SERVER` if you're using environment variables).
 
 **NOTE**: Since Redis is an in-memory database it may not be a good idea to use a single server for a large caches but instead set up a server cluster. That can be done with the `shards` attribute described in _[Remote storage backends](https://ccache.dev/manual/latest.html#_remote_storage_backends)_.
 
