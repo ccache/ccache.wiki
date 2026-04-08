@@ -41,17 +41,6 @@ Note:
 
 The NDS is based on a _patched_ version of Redis. There are also other alternative Redis-compatible disk-based databases.
 
-## Aerospike
-
-[Aerospike](https://aerospike.com/) is an open source database that can be used for remote ccache storage, both memory and disk based.
-
-* <https://github.com/aerospike/aerospike-server>
-
-One can use the Redis backend with the "skyhook" proxy, or a custom ccache Aerospike backend using [libaerospike](https://github.com/aerospike/aerospike-client-c).
-
-* <https://github.com/aerospike-community/skyhook>
-
-
 ## Alternative servers
 
 Most alternative servers use [LevelDB](https://github.com/google/leveldb) or [RocksDB](https://github.com/facebook/rocksdb) for the disk storage. Some also offer [memory-mapped](https://en.wikipedia.org/wiki/Memory-mapped_file) databases.
@@ -82,25 +71,19 @@ References:
 * _[In-Memory Microbenchmark](http://www.lmdb.tech/bench/inmem/)_
 * _[On-Disk Microbenchmark](http://www.lmdb.tech/bench/ondisk/)_
 
+## Aerospike
+
+[Aerospike](https://aerospike.com/) is an open source database that can be used for remote ccache storage, both memory and disk based.
+
+* <https://github.com/aerospike/aerospike-server>
+
+One can use the Redis backend with the "skyhook" proxy, or a custom ccache Aerospike backend using [libaerospike](https://github.com/aerospike/aerospike-client-c).
+
+* <https://github.com/aerospike-community/skyhook>
+
 ### KeyDB
 
 **TODO**: https://github.com/Snapchat/KeyDB
-
-### SSDB
-
-**TODO**: https://github.com/ideawu/ssdb
-
-### Ardb
-
-**TODO**: https://github.com/yinqiwen/ardb
-
-### KvRocks
-
-**TODO**: https://github.com/KvrocksLabs/kvrocks
-
-### RocksDB-Server
-
-**TODO**: https://github.com/tidwall/rocksdb-server
 
 ### Tendis
 
