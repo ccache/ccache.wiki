@@ -95,11 +95,11 @@ High availability and cross-datacenter replication:
 
 ### Redis Cluster
 
-**TODO**: https://redis.io/docs/manual/scaling/
+**TODO**: ~~https://redis.io/docs/manual/scaling/~~ https://redis.io/docs/latest/operate/oss_and_stack/management/scaling/
 
 ### Redis Sentinel
 
-**TODO**: https://redis.io/docs/manual/sentinel/
+**TODO**: ~~https://redis.io/docs/manual/sentinel/~~ https://redis.io/docs/latest/operate/oss_and_stack/management/sentinel/
 
 ### DynomiteDB
 
