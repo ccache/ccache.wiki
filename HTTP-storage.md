@@ -59,27 +59,3 @@ A downside with this setup is that it has no automatic cleanup of obsolete cache
 This setup gives you automatic LRU cleanup of entries.
 
 **NOTE**: Using `--disable_http_ac_validation` for storing arbitrary data in the Bazel cache is a bit of a hack. Make sure that the server administrator thinks that it is OK to sneak ccache entries into the Bazel cache that way. There is no risk of collision, though, since ccache entries will never have the same key as action cache entries.
-
-## Apache
-
-**TODO**: https://httpd.apache.org
-
-**NOTE**: Need mod_dav
-
-## lighttpd
-
-**TODO**: https://www.lighttpd.net
-
-**NOTE**: Need lighttpd-mod-webdav
-
-## OpenLiteSpeed
-
-**TODO**: https://openlitespeed.org
-
-**NOTE**: No native WebDav module?
-
-## Google Cloud Storage (GCS)
-
-To use [Google Cloud Storage](https://cloud.google.com/storage), set the `bearer-token` attribute for the backend.
-
-TODO: Add example.
