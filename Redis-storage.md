@@ -71,6 +71,16 @@ References:
 * _[In-Memory Microbenchmark](http://www.lmdb.tech/bench/inmem/)_
 * _[On-Disk Microbenchmark](http://www.lmdb.tech/bench/ondisk/)_
 
+### KeyDB
+
+[KeyDB](https://github.com/Snapchat/KeyDB) is a fork of Redis with a focus on multithreading, memory efficiency, and high throughput.
+
+* <https://keydb.dev/>
+
+KeyDB FLASH (currently a Beta feature) is built on RocksDB and is persistent to the storage medium it is written to - normally SSD.
+
+* <https://docs.keydb.dev/docs/flash/>
+
 ### Aerospike
 
 [Aerospike](https://aerospike.com/) is an open source database that can be used for remote ccache storage, both memory and disk based.
@@ -80,10 +90,6 @@ References:
 One can use the Redis backend with the "skyhook" proxy, or a custom ccache Aerospike backend using [libaerospike](https://github.com/aerospike/aerospike-client-c).
 
 * <https://github.com/aerospike-community/skyhook>
-
-### KeyDB
-
-**TODO**: https://github.com/Snapchat/KeyDB
 
 ### Tendis
 
