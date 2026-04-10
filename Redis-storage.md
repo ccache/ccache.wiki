@@ -57,6 +57,16 @@ References:
 
 * https://redis.io/blog/redis-on-flash-now-3-7x-faster/
 
+### KeyDB
+
+[KeyDB](https://keydb.dev/) is a fork of Redis with a focus on multithreading, memory efficiency, and high throughput.
+
+* <https://github.com/Snapchat/KeyDB>
+
+KeyDB FLASH (currently a Beta feature) is built on RocksDB and is persistent to the storage medium (normally SSD).
+
+* <https://docs.keydb.dev/docs/flash/>
+
 ### Redis with NDS
 
 See [REDIS-NDS](https://github.com/mpalmer/redis/tree/nds-2.6) and [LMDB](https://github.com/LMDB/lmdb) (liblmdb).
@@ -70,16 +80,6 @@ References:
 
 * _[In-Memory Microbenchmark](http://www.lmdb.tech/bench/inmem/)_
 * _[On-Disk Microbenchmark](http://www.lmdb.tech/bench/ondisk/)_
-
-### KeyDB
-
-[KeyDB](https://github.com/Snapchat/KeyDB) is a fork of Redis with a focus on multithreading, memory efficiency, and high throughput.
-
-* <https://keydb.dev/>
-
-KeyDB FLASH (currently a Beta feature) is built on RocksDB and is persistent to the storage medium it is written to - normally SSD.
-
-* <https://docs.keydb.dev/docs/flash/>
 
 ### Aerospike
 
