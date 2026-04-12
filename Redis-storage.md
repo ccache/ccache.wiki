@@ -2,6 +2,8 @@ Ccache 4.4+ has support for using the Redis protocol to communicate with a serve
 
 See the _[Remote storage backends](https://ccache.dev/manual/latest.html#_remote_storage_backends)_ section in the ccache manual for details on how to configure ccache.
 
+In general, ccache will use the EXISTS and GET commands to read from the cache server. To optionally also update cache entries, ccache will use the SET command, and furthermore, ccache may use the DEL command. 
+
 See also [HTTP storage](https://github.com/ccache/ccache/wiki/HTTP-storage).
 
 ## Redis
