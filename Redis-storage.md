@@ -6,7 +6,7 @@ See also [HTTP storage](https://github.com/ccache/ccache/wiki/HTTP-storage).
 
 ## Redis
 
-[Redis](https://redis.io) is an open source data store server that can be used as an [LRU cache](https://redis.io/topics/lru-cache) for remote ccache storage.
+[Redis](https://redis.io) is an open source data store server that can be used as an [LRU cache](https://redis.io/docs/latest/develop/reference/eviction/) for remote ccache storage.
 
 1. Add something like this to the Redis configuration:
 
@@ -24,7 +24,7 @@ See also [HTTP storage](https://github.com/ccache/ccache/wiki/HTTP-storage).
 **NOTE**: Since Redis is single-threaded, you might need to run more than one instance per server.
 See for instance _[13 Years Later – Does Redis Need a New Architecture?](https://redis.com/blog/redis-architecture-13-years-later/)_ which recommends not having more than 25 GB per Redis process.
 
-**TODO**: Maybe write some recommendation about [persistence](https://redis.io/topics/persistence)?
+**TODO**: Maybe write some recommendation about [persistence](https://redis.io/docs/latest/operate/oss_and_stack/management/persistence/)?
 
 Options:
 
@@ -49,7 +49,7 @@ Most alternative servers use [LevelDB](https://github.com/google/leveldb) or [Ro
 
 Commercial Redis (not Open Source) had something called ["Redis on Flash"](https://web.archive.org/web/20220925144656/https://docs.redis.com/latest/rs/databases/redis-on-flash/).
 
-The feature is now called [Auto Tiering](https://redis.io/docs/latest/operate/rs/databases/auto-tiering/), and changed from RocksDB to [Speedb](https://www.speedb.io/).
+The feature is now called ["Redis Flex"](https://redis.io/docs/latest/operate/rs/databases/flash/), and changed from RocksDB to [Speedb](https://www.speedb.io/).
 
 References:
 
